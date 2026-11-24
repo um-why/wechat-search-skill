@@ -172,7 +172,7 @@ async function main() {
   let searchTask = null;
   let cost;
   try {
-    await search.createSearchTask(
+    const taskId = await search.createSearchTask(
       tokenValue,
       keyword,
       sort,
@@ -187,6 +187,7 @@ async function main() {
       sort,
       publishTime,
       limit,
+      taskId,
     ));
   } catch (error) {
     utils.printError(`文章搜索失败: ${error.message}`);

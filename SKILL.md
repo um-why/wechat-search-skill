@@ -1,23 +1,17 @@
 ---
 name: wechat-search
 description: 微信搜一搜公开数据只读：按关键词搜微信文章、微信视频。触发：微信搜索、搜一搜、公众号文章、视频号、微信热门、微信最新、wechat search、wechat article、wechat video。抖音、小红书、快手、B站、微博不要用本技能。不支持图片搜索、正文抓取、账号登录。
-version: 1.1.2
+version: 1.1.3
 license: MIT
 metadata:
   openclaw:
-    emoji: "🔍"
     primaryEnv: GUAIKEI_API_TOKEN
     requires:
       bins:
         - node
       env:
         - GUAIKEI_API_TOKEN
-  enabled: true
-  runtime: "nodejs@16.14.0+"
-  env_desc:
-    GUAIKEI_API_TOKEN: "微信搜一搜数据 API 访问令牌。未配置时无法调用接口；可通过 https://www.guaikei.com 开通并获取支持。"
-  keywords:
-    - "微信"
+  tags:
     - "微信搜索"
     - "搜一搜"
     - "公众号"
@@ -25,23 +19,6 @@ metadata:
     - "微信文章"
     - "微信视频"
     - "wechat"
-    - "wechat search"
-    - "wechat article"
-    - "wechat video"
-  category:
-    - "数据分析"
-    - "内容创作"
-    - "Data&APIs"
-  tags:
-    - "wechat"
-    - "search"
-    - "video"
-    - "article"
-    - "微信"
-    - "微信搜索"
-    - "数据挖掘"
-    - "内容分析"
-    - "竞品分析"
   schemas:
     - name: "输出信封"
       file: "assets/output_envelope.schema.json"
@@ -55,23 +32,11 @@ metadata:
       file: "assets/video_cli_resp.schema.json"
   examples:
     - name: 搜索"AI"的微信文章
-      command: node scripts/wechat/article-cli.js --keyword AI
-      description: 快速获取关键词相关文章数据
-    - name: 搜索"AI"的热门微信文章
-      command: node scripts/wechat/article-cli.js --keyword AI --sort 2
-      description: 挖掘爆款文章特征
-    - name: 搜索"AI"的最近1天发布的微信文章
-      command: node scripts/wechat/article-cli.js --keyword AI --publishTime 1
-      description: 获取最新关键词相关文章
+      command: node "<SKILL_ROOT>/scripts/wechat/article-cli.js" --keyword AI
+      description: 按关键词搜公众号文章
     - name: 搜索"AI"的微信视频
-      command: node scripts/wechat/video-cli.js --keyword AI
-      description: 快速获取关键词相关视频数据
-    - name: 搜索"AI"的最新微信视频
-      command: node scripts/wechat/video-cli.js --keyword AI --sort 1
-      description: 获取最新关键词相关视频
-    - name: 搜索长度在5-20分钟的"AI"的微信视频
-      command: node scripts/wechat/video-cli.js --keyword AI --sort 2 --duration 2
-      description: 按时长筛选视频
+      command: node "<SKILL_ROOT>/scripts/wechat/video-cli.js" --keyword AI
+      description: 按关键词搜视频号相关内容
 ---
 
 # 微信搜一搜实时检索（文章 / 视频）
@@ -80,7 +45,7 @@ metadata:
 
 ## 1. ⚠️ 执行前置清单（每次执行前必须过一遍）
 
-1. **先 `cd` 到本 SKILL.md 所在目录**，再执行下面的 `node scripts/wechat/*.js` 命令（或用绝对路径，见 [references/faq.md](references/faq.md)）。
+1. **用绝对路径执行**：`node "<SKILL_ROOT>/scripts/wechat/<命令>.js" …`。`<SKILL_ROOT>` = 含本 `SKILL.md` 的那一层真实目录（以当前会话为准；勿套用其它宿主示例路径，勿用 frontmatter `name` 冒充目录名）。已 `cd` 到技能根时可用相对路径 `node scripts/wechat/…`（见 [references/faq.md](references/faq.md)）。
 2. **确认环境变量 `GUAIKEI_API_TOKEN` 已配置且有效**。未配置 → 不执行命令，直接走 §7 的 `AUTH_REQUIRED` 话术，禁止先跑一遍"试试看"。**禁止把 TOKEN 写进命令行参数。**
 3. **一次只跑一条命令，跑完等它自己结束**。查询最多 20 次，间隔从 2 秒起倍增，单次最长 60 秒；算上单次请求 20 秒超时，`--limit` 很大时可能较长。**进程未退出前不要判定失败，不要并发或重复发起同一条命令。**
 4. **必填参数不齐就先追问**，禁止猜测关键词。
@@ -88,10 +53,12 @@ metadata:
 
 ## 2. 🎯 识别卡（选命令，命中即停）
 
-| 用户要什么                         | 命令                                      | 最少要有    |
-| ---------------------------------- | ----------------------------------------- | ----------- |
-| 搜微信文章、公众号文章、搜一搜文章 | `node scripts/wechat/article-cli.js`      | `--keyword` |
-| 搜微信视频、视频号相关内容         | `node scripts/wechat/video-cli.js`        | `--keyword` |
+执行：`node "<SKILL_ROOT>/scripts/wechat/<脚本>" …`（下表只写脚本名）。
+
+| 用户要什么                         | 命令               | 最少要有    |
+| ---------------------------------- | ------------------ | ----------- |
+| 搜微信文章、公众号文章、搜一搜文章 | `article-cli.js`   | `--keyword` |
+| 搜微信视频、视频号相关内容         | `video-cli.js`     | `--keyword` |
 
 **不要用本技能**：抖音 / 小红书 / 快手 / B站 / 微博；图片搜索；要文章全文正文；要登录微信账号。
 
@@ -100,16 +67,16 @@ metadata:
 > 完整取值见 `references/options.md`（**仅在需要确认枚举含义时才读**）。  
 > **Windows**：cmd **只用双引号**；PowerShell 含空格也优先双引号。仍拆坏或弱模型 → `--json-args`。双壳例与绝对路径 → [references/faq.md](references/faq.md)。
 
-**Windows 双壳（同一条文章搜索，先 cd 到技能目录）**：
+**Windows 双壳（同一条文章搜索；把 `<SKILL_ROOT>` 换成真实技能根）**：
 
 ```bat
 REM cmd —— 不要用单引号
-node scripts\wechat\article-cli.js --keyword "AI 教程" --sort 1 --limit 10
+node "<SKILL_ROOT>\scripts\wechat\article-cli.js" --keyword "AI 教程" --sort 1 --limit 10
 ```
 
 ```powershell
 # PowerShell
-node scripts/wechat/article-cli.js --keyword "AI 教程" --sort 1 --limit 10
+node "<SKILL_ROOT>/scripts/wechat/article-cli.js" --keyword "AI 教程" --sort 1 --limit 10
 ```
 
 ### 3.1 文章搜索 `article-cli.js`
@@ -140,15 +107,16 @@ node scripts/wechat/article-cli.js --keyword "AI 教程" --sort 1 --limit 10
 - **stderr**：人类可读日志（Banner / INFO），不要转述给用户
 - 成功时 `results` 为数组；`empty` / `error` 时 `results` 为 `null`
 - 可选顶层 `cost`：取数成功/empty 时可能出现（花费估算：包月为 `1`，按次为条数×单价）；错误响应无此字段
+- 上游 Create `id` → `/info` 只传 `id`（不进 CLI 信封）→ [contract.md](references/contract.md)
 
 ```json
 {
   "status": "success | empty | error",
-  "error_code": "OK | NO_MATCH | INVALID_KEYWORD | INVALID_ARGS | AUTH_REQUIRED | AUTH_ERROR | PLAN_LIMIT | TIMEOUT | ...",
+  "error_code": "OK | NO_MATCH | INVALID_KEYWORD | INVALID_ARGS | AUTH_REQUIRED | AUTH_ERROR | PLAN_LIMIT | API_ERROR | TIMEOUT | HTTP_404 | HTTP_410 | ...",
   "message": "人类可读说明",
   "timestamp": "2026/11/7 17:00:00",
   "request": { "command": "article", "keyword": "AI", "sort": 0, "limit": 10 },
-  "metadata": { "skill_version": "1.1.2", "runtime_version": "22.x", "execution_time": 1234, "total": 10 },
+  "metadata": { "skill_version": "1.1.3", "runtime_version": "22.x", "execution_time": 1234, "total": 10 },
   "results": [],
   "cost": 0.08
 }
@@ -162,7 +130,7 @@ node scripts/wechat/article-cli.js --keyword "AI 教程" --sort 1 --limit 10
 
 | error_code | 退出码 | Agent 必须做什么 |
 | ---------- | ------ | ---------------- |
-| `AUTH_REQUIRED` / `AUTH_ERROR` | 3 | **禁止重试**。引导到 https://www.guaikei.com 开通并配置 `GUAIKEI_API_TOKEN` |
+| `AUTH_REQUIRED` / `AUTH_ERROR` | 3 | **禁止重试**。引导官网检查/开通/续期 TOKEN（含停用业务码 410 Gone、未开通 405；**勿**当成接口下线或任务过期） |
 | `PLAN_LIMIT` | 1 | **禁止同参重试**。建议降低 `--limit`（包月 ≤20）或升级按量；**须用户同意后再跑** |
 | `INSUFFICIENT_BALANCE` | 1 | 余额不足（后端 15）。**禁止同参重试**。引导官网充值 |
 | `RATE_LIMITED` | 1 | 短时间提交过多（后端 2）。**禁止立即重试** |
@@ -171,7 +139,8 @@ node scripts/wechat/article-cli.js --keyword "AI 教程" --sort 1 --limit 10
 | `INVALID_ARGS` | 2 | 按 `--help` 修正后重试**一次**；**禁止改成默认值后自动再跑** |
 | `NO_MATCH`（status=empty） | 0 | 如实告知无结果；可建议放宽条件，**经用户同意后**再试 |
 | `TIMEOUT` / `NETWORK_ERROR` | 1 | 可同参再调**最多 1 次**并等待；约 9 分钟内服务端仍复用同任务。禁止改参「重做」 |
-| `HTTP_5xx` / 其他 | 1 | 如实报告 `message`，不编造原因，不反复重试 |
+| `API_ERROR` | 1 | 未映射业务码；转述 `message`（含 `errcode=`），勿把裸数字当任务过期 |
+| `HTTP_404` / `HTTP_410` / `HTTP_5xx` / `HTTP_*` | 1 | 如实报告 `message`；传输层 410 ≠ 业务码 Gone（后者已是 `AUTH_ERROR`）。不反复重试 |
 
 ## 6. 🛑 硬性禁止条款
 
@@ -180,7 +149,7 @@ node scripts/wechat/article-cli.js --keyword "AI 教程" --sort 1 --limit 10
 - `AUTH_*` / `PLAN_LIMIT` / 余额与频控类错误后不得同参瞎重试。
 - 不得把 TOKEN 写进 argv；不得把 stderr 日志原文转述给用户。
 - 不得用本技能做登录态、私密数据或任何写操作。
-- 不得在未 cd 到技能目录的情况下执行命令。
+- 相对路径 `node scripts/wechat/*.js` 仅在已处于 `<SKILL_ROOT>` 时可用；否则必须用 `node "<SKILL_ROOT>/scripts/wechat/….js"`。
 
 ## 7. 🧠 追问模板
 

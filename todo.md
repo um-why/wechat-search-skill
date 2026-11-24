@@ -4,7 +4,7 @@
 |----|------|
 | 审查日期 | 2026-11-07 |
 | 最近优化 | 2026-11-07（对照 `D:\Git\douyin-search-claw` 迁移契约） |
-| 技能版本 | 1.1.2 |
+| 技能版本 | 1.1.3 |
 | 范围 | 本仓库 JS Skill（`SKILL.md` + `scripts/` + `assets/` + `references/`）及其对 `guaikei` 后端 `/api/wechat/*` 的依赖 |
 | 后端对照 | `D:\Git\guaikei\server\app\wechat\{article,video}.go`、`service/router.go`、`mcp/*`；参考实现 `douyin-search-claw` |
 | 用法 | 逐条处理后将 `[ ]` 改为 `[x]`，可在「备注」补 PR / 提交 / 日期 |
@@ -207,6 +207,7 @@
 
 | 日期 | 说明 |
 |------|------|
+| 2026-11-23 | frontmatter：删 `keywords`/`category`，精简 `tags`；版本 1.1.3 |
 | 2026-11-07 | 初版：全量问题 + 优化方向 + 多模型/Agent 适配 |
 | 2026-11-14 | P1-10 方向 A：新增 `references/faq.md`；SKILL 双壳例与「cmd 只用双引号」；版本 1.1.2 |
 | 2026-11-10 | 对齐抖音 P2-4/P2-5：`finishSuccess` 先落盘再 drain stdout 后 exit；不升版本 |

@@ -57,25 +57,25 @@ node scripts\wechat\article-cli.js --json-args "{\"keyword\":\"AI 教程\",\"sor
 node scripts/wechat/article-cli.js --json-args '{"keyword":"AI 教程","sort":1,"limit":10}'
 ```
 
-**绝对路径（未 cd 时）**
+**绝对路径（推荐；未 cd / cwd 不是技能根时必用）**
 
-示例按常见 Workbuddy 安装布局；把路径换成本机含 `SKILL.md` 的技能根目录：
+`<SKILL_ROOT>` = 含本技能 `SKILL.md` 的那一层真实目录（以当前会话安装位置为准）。勿套用其它宿主的示例路径，勿用 frontmatter `name` 冒充目录名。
 
 ```bat
 REM cmd
-node "C:\Users\Administrator\.workbuddy\skills\wechat-search\scripts\wechat\article-cli.js" --keyword "AI 教程" --limit 10
+node "<SKILL_ROOT>\scripts\wechat\article-cli.js" --keyword "AI 教程" --limit 10
 ```
 
 ```powershell
 # PowerShell
-node "C:\Users\Administrator\.workbuddy\skills\wechat-search\scripts\wechat\article-cli.js" --keyword "AI 教程" --limit 10
+node "<SKILL_ROOT>/scripts/wechat/article-cli.js" --keyword "AI 教程" --limit 10
 ```
 
-> 默认不落盘。需要留底时加 `--save` 或设 `GUAIKEI_ENABLE_LOG=1`，写入系统临时目录 `wechat-guaikei/logs/当天日期/`（与 cwd 无关）。旧技能目录 `logs/` 不再写入，可自行删除。
+> 默认不落盘。需要留底时加 `--save`（或 `--save=true`）或设 `GUAIKEI_ENABLE_LOG=1`；`--save=false` / `0` 显式关闭 CLI 落盘（env 仍开时以 env 为准）；非法值报错。写入系统临时目录 `wechat-guaikei/logs/当天日期/`（与 cwd 无关）。旧技能目录 `logs/` 不再写入，可自行删除。
 
 ## FAQ
 
-- **`Cannot find module`**：先 `cd` 到本技能目录，或用上一节绝对路径。
+- **`Cannot find module`**：用上一节 `node "<SKILL_ROOT>/scripts/wechat/…"`；或先 `cd` 到 `<SKILL_ROOT>` 再用相对路径。
 - **调用失败**：退出码 3 = token；2 = 参数；1 = 业务/网络等。详见 `SKILL.md`。
 - **包月超限**：`PLAN_LIMIT`；文章/视频搜索包月最多 20；禁止同参重试。取数成功或 empty 时，信封顶层可能带 `cost`（花费**估算**：包月为 `1`，按次为条数×单价）；错误响应无此字段。
 

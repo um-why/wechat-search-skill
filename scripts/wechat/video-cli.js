@@ -170,7 +170,7 @@ async function main() {
   let searchTask = null;
   let cost;
   try {
-    await search.createSearchTask(
+    const taskId = await search.createSearchTask(
       tokenValue,
       keyword,
       sort,
@@ -185,6 +185,7 @@ async function main() {
       sort,
       duration,
       limit,
+      taskId,
     ));
   } catch (error) {
     utils.printError(`视频搜索失败: ${error.message}`);
