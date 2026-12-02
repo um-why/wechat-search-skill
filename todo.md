@@ -4,7 +4,7 @@
 |----|------|
 | 审查日期 | 2026-11-07 |
 | 最近优化 | 2026-11-07（对照 `D:\Git\douyin-search-claw` 迁移契约） |
-| 技能版本 | 1.1.3 |
+| 技能版本 | 1.1.4 |
 | 范围 | 本仓库 JS Skill（`SKILL.md` + `scripts/` + `assets/` + `references/`）及其对 `guaikei` 后端 `/api/wechat/*` 的依赖 |
 | 后端对照 | `D:\Git\guaikei\server\app\wechat\{article,video}.go`、`service/router.go`、`mcp/*`；参考实现 `douyin-search-claw` |
 | 用法 | 逐条处理后将 `[ ]` 改为 `[x]`，可在「备注」补 PR / 提交 / 日期 |
